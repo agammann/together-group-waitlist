@@ -28,9 +28,18 @@ pnpm build
 pnpm start
 ```
 
-Open **http://127.0.0.1:3210**. The server binds to loopback. Enter your dates, group size and budget manually, then follow **What to try** below. The first run creates six upcoming dates in Los Angeles time. Schedule, requests, offers and receipts persist in `.data/state.json`. Keep that file to preserve the demo when restarting.
+Open **http://127.0.0.1:3210**. The server binds to loopback. Enter your dates, group size and budget manually, then try the sample below. The first run creates six upcoming dates in Los Angeles time. Schedule, requests, offers and receipts persist in `.data/state.json`. Keep that file to preserve the demo when restarting.
 
 `pnpm start` runs `node --env-file-if-exists=.env server.mjs`. For development, `pnpm dev` runs the server with Vite embedded. On Windows, `start.ps1` uses installed Node and pnpm, or a local Codex pnpm fallback when present.
+
+### Try a group hold without credentials
+
+Leave Ollama off and skip the `.env` file. On a fresh schedule, each session has one place left.
+
+1. Use the manual form for Maya and a friend. Choose the first two $32 sessions, a group size of **2** and a **$75 total** budget.
+2. Review the dates, group size and budget, then select **Join the waitlist**. Expect **On the waitlist**.
+3. Open **Studio** and select **Release 1 place** for the first selected session.
+4. Return to the customer view. Expect a ten-minute hold for **two seats at $64 total**. Stop here. The hold expires without a confirmed booking.
 
 ### Optional local preference interpretation
 
@@ -56,22 +65,13 @@ To change settings, copy `.env.example` to `.env`. Keep `.env` and local state o
 
 `DEMO_MODE=false` hides the Studio view and disables the simulated checkout. The local app does not have production authentication.
 
-## PayPal sandbox setup
+## Optional PayPal sandbox setup
 
 For an actual sandbox checkout, create or select a sandbox app in the [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/applications/sandbox). Put its `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` in your local `.env`. Use a separate sandbox personal account for buyer approval. The app calls the sandbox API and uses simulated funds.
 
 The server creates an order for the held seats using the studio price. The customer approves the booking in PayPal. The server then captures and verifies the payment before confirming the reservation. A return URL or browser message cannot confirm a booking.
 
 Real checkout requires configured credentials and a working PayPal sandbox connection. The app also offers an explicitly marked simulated checkout for exploring the workflow. A simulated receipt is not evidence of a PayPal transaction. Without Qwen, the customer can enter preferences manually; that path does not claim a model interpretation.
-
-## What to try
-
-1. Enter a group request with two or more acceptable sessions and a total budget.
-2. Review the proposed dates, group size, and budget before joining the waitlist.
-3. On a fresh schedule, each session has one remaining place. A two-person group waits; open the studio screen and release one existing booking in an acceptable session to make two places available.
-4. Inspect the offer: the whole group is held, its total price is shown, and the offer has a deadline.
-5. Approve the specific booking and complete PayPal sandbox checkout, or choose the labeled simulation.
-6. Return to the customer and studio screens to inspect the booking, receipt, and remaining capacity.
 
 See [the demo script](docs/DEMO.md) for a short recording sequence, [research](docs/RESEARCH.md) for the documented problem and hackathon requirements, and [design direction](docs/DESIGN.md) for the current booking-site references and visual/UX decisions.
 
