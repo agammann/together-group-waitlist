@@ -30,8 +30,9 @@ pnpm start
 
 Open **http://127.0.0.1:3210** and [try a group hold without credentials](#try-a-group-hold-without-credentials). Look for a ten-minute hold on two places at **$64 total**. The optional demo checkout shows a local receipt without taking payment. Dates and booking IDs vary.
 
-<a href="docs/group-hold.png"><img src="docs/group-hold.png" width="400" align="top" alt="Maya’s two places in Wheel basics are held for 10 minutes at $64 total."></a>
-<a href="docs/demo-receipt.png"><img src="docs/demo-receipt.png" width="400" align="top" alt="Demo receipt confirming both places for $64 total. No payment was made."></a>
+| 10-minute hold for 2 seats · $64 total | Optional simulated receipt · no payment |
+| --- | --- |
+| <a href="docs/group-hold.png"><img src="docs/group-hold.png" width="400" align="top" alt="Maya’s two places in Wheel basics are held for 10 minutes at $64 total."></a> | <a href="docs/demo-receipt.png"><img src="docs/demo-receipt.png" width="400" align="top" alt="Demo receipt confirming both places for $64 total. No payment was made."></a> |
 
 The server binds to loopback. The first run creates six upcoming dates in Los Angeles time. Schedule, requests, offers and receipts persist in `.data/state.json`. Keep that file to preserve the demo when restarting.
 
