@@ -78,8 +78,10 @@ function App() {
     if (!chosen.length) throw new Error('Choose at least one date that works for everyone.');
     if (!Number.isFinite(maxCents) || maxCents<=0) throw new Error('Enter a maximum total greater than zero.');
     if (!chosen.some(session=>session.priceCents*groupSize<=maxCents)) throw new Error(`Your group needs at least ${money(Math.min(...chosen.map(session=>session.priceCents))*groupSize)} for these dates. Raise the budget or choose another date.`);
-    await api('/api/requests',{customerName:name.trim(),groupSize,sessionIds:dates,maxTotalCents:maxCents,note:prompt.slice(0,1000)});
-    setNotice('Your group is on the waitlist. We’ll hold every place together when a date opens.');
+    const { request } = await api('/api/requests',{customerName:name.trim(),groupSize,sessionIds:dates,maxTotalCents:maxCents,note:prompt.slice(0,1000)});
+    setNotice(request.status === 'offered'
+      ? 'Your places are held together. Review your offer before booking.'
+      : 'Your group is on the waitlist. We’ll hold every place together when a date opens.');
   });
   const pay=()=>act('Opening PayPal sandbox',async()=>{const result=await api('/api/paypal/orders',{});location.assign(result.approvalUrl);});
   if (!state) return <main className="loading"><div className="brand">Together</div><p>{error || 'Getting the studio ready…'}</p></main>;
