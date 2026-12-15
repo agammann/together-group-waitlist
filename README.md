@@ -28,7 +28,12 @@ pnpm build
 pnpm start
 ```
 
-Open **http://127.0.0.1:3210**. The server binds to loopback. Enter your dates, group size and budget manually, then try the sample below. The first run creates six upcoming dates in Los Angeles time. Schedule, requests, offers and receipts persist in `.data/state.json`. Keep that file to preserve the demo when restarting.
+Open **http://127.0.0.1:3210** and [try a group hold without credentials](#try-a-group-hold-without-credentials). Look for a ten-minute hold on two places at **$64 total**. The optional demo checkout shows a local receipt without taking payment. Dates and booking IDs vary.
+
+<a href="docs/group-hold.png"><img src="docs/group-hold.png" width="400" align="top" alt="Maya’s two places in Wheel basics are held for 10 minutes at $64 total."></a>
+<a href="docs/demo-receipt.png"><img src="docs/demo-receipt.png" width="400" align="top" alt="Demo receipt confirming both places for $64 total. No payment was made."></a>
+
+The server binds to loopback. The first run creates six upcoming dates in Los Angeles time. Schedule, requests, offers and receipts persist in `.data/state.json`. Keep that file to preserve the demo when restarting.
 
 `pnpm start` runs `node --env-file-if-exists=.env server.mjs`. For development, `pnpm dev` runs the server with Vite embedded. On Windows, `start.ps1` uses installed Node and pnpm, or a local Codex pnpm fallback when present.
 
@@ -36,10 +41,12 @@ Open **http://127.0.0.1:3210**. The server binds to loopback. Enter your dates, 
 
 Leave Ollama off and skip the `.env` file. On a fresh schedule, each session has one place left.
 
-1. Use the manual form for Maya and a friend. Choose the first two $32 sessions, a group size of **2** and a **$75 total** budget.
+1. Use the manual form for Maya and a friend. Select only the first two $32 sessions. Check that **Places together** is **2** and **Maximum total** is **$75**.
 2. Review the dates, group size and budget, then select **Join the waitlist**. Expect **On the waitlist**.
 3. Open **Studio** and select **Release 1 place** for the first selected session.
-4. Return to the customer view. Expect a ten-minute hold for **two seats at $64 total**. Stop here. The hold expires without a confirmed booking.
+4. Return to the customer view. Expect a ten-minute hold for **two seats at $64 total**. You can stop here and let the hold expire.
+
+To see the optional simulated receipt while the hold is active, check the box approving the date and total, then select **Try demo checkout (no payment)**. The receipt says **Demo booking · no payment was made**.
 
 ### Optional local preference interpretation
 
