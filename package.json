@@ -16,7 +16,7 @@
     "check:http": "node scripts/check-http.mjs"
   },
   "dependencies": {
-    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
