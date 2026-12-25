@@ -4,6 +4,8 @@
 
 **Flexible dates. Whole groups.**
 
+[Try the interactive browser preview](https://project-demos.alx21.chatgpt.site/together-group-waitlist/) using fictional group bookings. No account or real payment required.
+
 Together finds one ceramics session for a whole group across several acceptable dates, holds every seat, and turns a customer-approved PayPal sandbox payment into a confirmed booking.
 
 The local app serves one studio, Stillwater, with six upcoming sessions in `America/Los_Angeles` and prices in USD. Customers can state their preferences in plain language or use the form. Local Qwen proposes the group size, acceptable sessions, and total budget. Customers review the proposal before joining. The booking engine checks those constraints, preserves the group, and manages ten-minute offers. The studio screen shows availability and lets the operator release seats in the local demonstration.
