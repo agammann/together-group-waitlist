@@ -201,6 +201,30 @@ test('Qwen request is local, deterministic, structured, and grounded in dated se
   assert.ok(Number.isInteger(result.durationMs));
 });
 
+test('a "no more than" dollar limit preserves the explicit day and total budget', async () => {
+  const input = { text: 'Two places on Saturday afternoon for no more than $75 total', sessions };
+  const value = { ...preferences(), sessionIds: ['sat-pm', 'sat-next'] };
+  let candidateIds;
+  const provider = createQwen({ fetchImpl: async (url, init) => {
+    candidateIds = JSON.parse(init.body).format.properties.sessionIds.items.enum;
+    return qwenResponse(value);
+  } });
+  const result = await provider.parsePreferences(input);
+  assert.deepEqual(result.sessionIds, ['sat-pm', 'sat-next']);
+  assert.deepEqual(candidateIds, ['sat-pm', 'sat-next']);
+  value.sessionIds = ['sun-pm'];
+  await assert.rejects(provider.parsePreferences(input), { code: 'QWEN_INVALID_RESULT' });
+  value.sessionIds = ['sat-pm'];
+  value.maxTotalCents = 7600;
+  await assert.rejects(provider.parsePreferences(input), { code: 'QWEN_INVALID_RESULT' });
+});
+
+test('a dollar limit does not erase an actual day exclusion', async () => {
+  const provider = createQwen({ fetchImpl: async () => qwenResponse({ ...preferences(), sessionIds: ['sun-pm'] }) });
+  const result = await provider.parsePreferences({ text: 'Two weekend places, no Saturday, no more than $75', sessions });
+  assert.deepEqual(result.sessionIds, ['sun-pm']);
+});
+
 test('Qwen missing budget and group size remain null with review warnings', async () => {
   const provider = createQwen({ fetchImpl: async () => qwenResponse({ groupSize: null, sessionIds: ['sat-pm'], maxTotalCents: null, rationale: 'Saturday afternoon.', warnings: [] }) });
   const result = await provider.parsePreferences({ text: 'Saturday afternoon please', sessions });
